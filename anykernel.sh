@@ -5,13 +5,13 @@
 # begin properties
 properties() { '
 kernel.string=n3x7g3n Dragon kernel
-do.devicecheck=1
+do.devicecheck=0
 do.modules=0
 do.systemless=1
 do.cleanup=1
 do.cleanuponabort=0
-device.name1=flashlmdd
-device.name2=flashlm
+device.name1=
+device.name2=
 device.name3=
 device.name4=
 device.name5=
@@ -29,23 +29,14 @@ ramdisk_compression=auto;
 . tools/ak3-core.sh;
 
 
-## AnyKernel file attributes
-# set permissions/ownership for included ramdisk files
-chmod -R 750 $ramdisk/*;
-chmod -R 755 $ramdisk/sbin;
-chown -R root:root $ramdisk/*;
-
+## boot files attributes
+boot_attributes() {
+set_perm_recursive 0 0 755 644 $RAMDISK/*;
+set_perm_recursive 0 0 750 750 $RAMDISK/init* $RAMDISK/sbin;
+} # end attributes
 
 ## AnyKernel install
 dump_boot;
-
-# Begin Ramdisk Changes
-
-# migrate from /overlay to /overlay.d to enable SAR Magisk
-if [ -d $ramdisk/overlay ]; then
-  rm -rf $ramdisk/overlay;
-fi;
-
 write_boot;
 ## end install
 
